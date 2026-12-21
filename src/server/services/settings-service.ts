@@ -52,3 +52,26 @@ export const getBusinessInfo = cache(async (): Promise<PublicBusinessInfo> => {
     hours: hours.map((h) => ({ weekday: h.weekday, opensAt: h.opensAt, closesAt: h.closesAt, isClosed: h.isClosed })),
   };
 });
+
+export interface PaymentOption {
+  key: string;
+  name: string;
+  instructions: string | null;
+}
+
+/** Métodos que el cliente puede elegir en la tienda: activos y sin cobro en línea (los pasarelas se integran en la fase 4). */
+export const listOfflinePaymentMethods = cache(async (): Promise<PaymentOption[]> => {
+  const rows = await db.paymentMethod.findMany({ where: { isActive: true, isOnline: false }, orderBy: { name: "asc" } });
+  return rows.map((m) => ({ key: m.key, name: m.name, instructions: m.instructions }));
+});
+
+export interface DeliveryZoneInfo {
+  name: string;
+  fee: string;
+  minOrder: string | null;
+}
+
+export const listDeliveryZones = cache(async (): Promise<DeliveryZoneInfo[]> => {
+  const rows = await db.deliveryZone.findMany({ where: { isActive: true }, orderBy: { fee: "asc" } });
+  return rows.map((z) => ({ name: z.name, fee: z.fee.toFixed(2), minOrder: z.minOrder?.toFixed(2) ?? null }));
+});

@@ -25,3 +25,17 @@ describe("totales del pedido", () => {
     expect(() => orderTotals([{ unitPrice: 10, quantity: 1 }], 0, 0, 101)).toThrow(PricingError);
   });
 });
+
+import { catalogQuery, parseCatalogFilters } from "@/features/catalog/schemas";
+
+describe("filtros del catálogo", () => {
+  it("ignora valores vacíos o inválidos en lugar de fallar", () => {
+    const f = parseCatalogFilters({ q: "", min: "", max: "abc", orden: "raro", pagina: "-3", disponible: "si" });
+    expect(f).toEqual({ q: undefined, categoria: undefined, sabor: undefined, min: undefined, max: undefined, disponible: undefined, temporada: undefined, orden: "destacados", pagina: 1 });
+  });
+
+  it("serializa solo lo que difiere del valor por defecto", () => {
+    expect(catalogQuery({ q: "limón", orden: "destacados", pagina: 2, max: 500 })).toBe("?q=lim%C3%B3n&pagina=2&max=500");
+    expect(catalogQuery({ orden: "destacados", pagina: 1 })).toBe("");
+  });
+});

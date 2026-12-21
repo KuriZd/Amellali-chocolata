@@ -30,23 +30,31 @@ export const addressSchema = z.object({
   references: z.string().trim().max(300).optional(),
 });
 
-export const checkoutSchema = z
-  .object({
-    lines: z.array(cartLineSchema).min(1, "El carrito está vacío").max(MAX_CART_LINES),
-    customer: customerSchema,
-    deliveryMethod: z.enum(["PICKUP", "DELIVERY"]),
-    address: addressSchema.optional(),
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Elige una fecha"),
-    slot: z.string().regex(/^\d{2}:\d{2}$/, "Elige un horario"),
-    notes: z.string().trim().max(500).optional(),
-    paymentMethodKey: z.string().min(1, "Elige un método de pago").max(40),
-    marketingConsent: z.boolean().default(false),
-    privacyAccepted: z.literal(true, { error: "Debes aceptar el aviso de privacidad" }),
-    idempotencyKey: z.uuid(),
-  })
-  .superRefine((v, ctx) => {
-    if (v.deliveryMethod === "DELIVERY" && !v.address) ctx.addIssue({ code: "custom", path: ["address"], message: "Ingresa la dirección de entrega" });
-  });
+const checkoutFields = z.object({
+  customer: customerSchema,
+  deliveryMethod: z.enum(["PICKUP", "DELIVERY"]),
+  address: addressSchema.optional(),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Elige una fecha"),
+  slot: z.string().regex(/^\d{2}:\d{2}$/, "Elige un horario"),
+  notes: z.string().trim().max(500).optional(),
+  paymentMethodKey: z.string().min(1, "Elige un método de pago").max(40),
+  marketingConsent: z.boolean().default(false),
+  privacyAccepted: z.literal(true, { error: "Debes aceptar el aviso de privacidad" }),
+});
+
+type DeliveryFields = { deliveryMethod: "PICKUP" | "DELIVERY"; address?: unknown };
+const requireAddress = (v: DeliveryFields, ctx: z.RefinementCtx) => {
+  if (v.deliveryMethod === "DELIVERY" && !v.address) ctx.addIssue({ code: "custom", path: ["address"], message: "Ingresa la dirección de entrega" });
+};
+
+/** Datos que captura el formulario (el carrito y la clave de idempotencia se agregan al enviar). */
+export const checkoutFormSchema = checkoutFields.superRefine(requireAddress);
+
+export const checkoutSchema = checkoutFields
+  .extend({ lines: z.array(cartLineSchema).min(1, "El carrito está vacío").max(MAX_CART_LINES), idempotencyKey: z.uuid() })
+  .superRefine(requireAddress);
 
 export type CheckoutInput = z.input<typeof checkoutSchema>;
 export type CheckoutData = z.output<typeof checkoutSchema>;
+export type CheckoutFormInput = z.input<typeof checkoutFormSchema>;
+export type CheckoutFormData = z.output<typeof checkoutFormSchema>;

@@ -34,3 +34,29 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Motivo de la marca: el óvalo de la etiqueta se traza una sola vez al cargar la portada. */
+@keyframes cartouche-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.cartouche-draw {
+  stroke-dasharray: 1;
+  animation: cartouche-draw 1.6s var(--ease-editorial) both;
+}
+.cartouche-draw-late {
+  animation-delay: 0.35s;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise-in {
+  animation: rise-in 0.9s var(--ease-editorial) 0.5s both;
+}

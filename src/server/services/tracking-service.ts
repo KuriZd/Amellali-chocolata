@@ -14,6 +14,7 @@ export interface TrackingView {
   status: OrderStatusKey;
   statusLabel: string;
   paymentStatusLabel: string;
+  paymentMethod: { name: string; instructions: string | null } | null;
   deliveryMethod: "PICKUP" | "DELIVERY";
   deliveryDate: Date;
   deliveryWindow: string | null;
@@ -31,7 +32,7 @@ export interface TrackingView {
 export async function getTrackingByToken(token: string): Promise<TrackingView> {
   const o = await db.order.findUnique({
     where: { trackingToken: token },
-    include: { customer: { select: { name: true } }, items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
+    include: { customer: { select: { name: true } }, preferredPaymentMethod: { select: { name: true, instructions: true } }, items: true, statusHistory: { orderBy: { createdAt: "asc" } } },
   });
   if (!o) throw new NotFoundError("No encontramos ese pedido");
   const balance = dec(o.total).minus(o.amountPaid);
@@ -41,6 +42,7 @@ export async function getTrackingByToken(token: string): Promise<TrackingView> {
     status: o.status,
     statusLabel: ORDER_STATUS_LABELS[o.status],
     paymentStatusLabel: PAYMENT_STATUS_LABELS[o.paymentStatus],
+    paymentMethod: o.preferredPaymentMethod,
     deliveryMethod: o.deliveryMethod,
     deliveryDate: o.deliveryDate,
     deliveryWindow: o.deliveryWindow,
