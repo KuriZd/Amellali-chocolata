@@ -18,6 +18,9 @@ PostgreSQL 17 · Prisma 7 (`prisma/schema.prisma`) · migraciones versionadas en
 |---|---|
 | `20261221090832_init` | Todas las tablas, enums, índices y llaves foráneas |
 | `20261221090900_integrity_checks` | Restricciones `CHECK` no expresables en Prisma (ver §4) |
+| `20261221095703_checkout_and_quote_attachments` | `orders.preferred_payment_method_id` (método elegido en el checkout) y tabla `quotation_attachments` (imágenes de referencia de cotizaciones) |
+| `20261221095849_product_flavor_tags` | `products.flavor_tags text[]` para el filtro de sabor del catálogo |
+| `20261221100312_quotation_idempotency` | `quotations.idempotency_key` único: las solicitudes del configurador no se duplican al reenviarse |
 
 Desarrollo: `npm run db:migrate`. Producción: `npm run db:deploy` (servicio `migrate` en Compose).
 

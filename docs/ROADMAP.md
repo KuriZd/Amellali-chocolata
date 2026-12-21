@@ -6,8 +6,8 @@ Fases de MASTER_PROMPT §25. El detalle del avance está en `docs/PROGRESS.md`.
 |---|---|---|
 | 0 | Análisis, diseño, arquitectura, ER, reglas, decisiones | ✅ Completa (Figma fallido, ver D-001) |
 | 1 | Proyecto, TS, Tailwind, PostgreSQL, Prisma, Docker, autenticación, migraciones, seed | ✅ Completa |
-| 2 | Portal público: landing, navbar, hero, catálogo, detalle, galería, carrito, configurador, responsive, animaciones | ⏭ Siguiente |
-| 3 | Admin: layout, sidebar, dashboard, permisos, productos, categorías, variantes, imágenes, configuración | Pendiente |
+| 2 | Portal público: landing, navbar, hero, catálogo, detalle, galería, carrito, configurador, responsive, animaciones | ✅ Completa |
+| 3 | Admin: layout, sidebar, dashboard, permisos, productos, categorías, variantes, imágenes, configuración | ⏭ Siguiente |
 | 4 | Pedidos (tabla, Kanban, detalle), CRM, cotizaciones, pagos, anticipos, seguimiento público, PDF | Pendiente |
 | 5 | Inventario: ingredientes, unidades, proveedores, compras, lotes, kardex, mermas, lista de compras | Pendiente |
 | 6 | Recetas, subrecetas, versionado, calculadora de costos, simulador, precios sugeridos | Pendiente |

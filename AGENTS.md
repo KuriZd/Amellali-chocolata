@@ -73,7 +73,7 @@ Editorial, francés contemporáneo, mucho espacio en blanco, serif para títulos
 
 ## Estado actual
 
-Fases 0 y 1 completas y verificadas. Siguiente: **fase 2 — portal público** (lista de tareas en `docs/PROGRESS.md`).
+Fases 0, 1 y 2 completas y verificadas. Siguiente: **fase 3 — panel administrativo: layout, dashboard, productos y configuración** (ver `docs/ROADMAP.md` y `docs/PROGRESS.md`).
 
 Credenciales de demostración: usuarios `*@ejemplo.test` (ver `docs/DATABASE.md` §6) con la contraseña definida en `SEED_DEMO_PASSWORD` del `.env` local.
 

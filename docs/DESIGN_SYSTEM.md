@@ -93,7 +93,7 @@ Los componentes viven en `src/components/ui/` (primitivas estilo shadcn/ui sobre
 - Librería: `motion` (Motion for React) + transiciones CSS.
 - Duraciones: 150ms (micro), 300ms (UI), 600–900ms (revelados editoriales).
 - Curva principal: `cubic-bezier(0.22, 1, 0.36, 1)` (`--ease-editorial`).
-- Revelado al desplazar: opacidad 0→1 y `y: 24px→0`, una vez.
+- Revelado al desplazar: no se usa en el portal (ver §9); se reserva para casos puntuales que lo justifiquen.
 - `prefers-reduced-motion: reduce` desactiva desplazamientos y parallax; se conservan solo cambios de opacidad.
 
 ## 7. Iconografía e imágenes
@@ -101,3 +101,17 @@ Los componentes viven en `src/components/ui/` (primitivas estilo shadcn/ui sobre
 - Iconos: `lucide-react`, `strokeWidth={1.5}`, tamaño 18–20px.
 - Fotografías: proporciones 4:5 (producto), 3:2 (editorial), 16:9 (hero). Siempre `next/image` con `alt` descriptivo en español.
 - Mientras no existan fotografías propias, se usan marcadores neutros identificados como tales; no se inventan fotos atribuidas a la marca.
+- **Ilustración de producto** (`ProductVisual`): cuando un producto no tiene fotografía se muestra una etiqueta ilustrada (monograma en serif cursiva dentro del óvalo doble, sobre un fondo tonal por categoría) con `role="img"` y `aria-label="Ilustración de …"`. No imita una foto. Al cargar fotos en `product_images` se usan automáticamente.
+
+## 8. Motivo de marca: el óvalo (cartouche)
+
+Inspirado en las etiquetas de caja de pastelería. Es el único elemento ornamental: aparece en la portada (enmarca la próxima fecha de entrega real, calculada con la agenda) y en las ilustraciones de producto. No se usa en otros componentes para no diluirlo.
+
+## 9. Decisiones del portal público (fase 2)
+
+- Composición alineada a la izquierda, sin tarjetas con sombra: los productos se separan por espacio en blanco; las listas por filetes `beige-strong`.
+- Sin rótulos en mayúsculas sobre los títulos; la jerarquía la dan tamaño y la serif.
+- Numeración solo donde hay una secuencia real (pasos del encargo, pasos del configurador).
+- Cifras: Cormorant usa cifras de estilo antiguo; en títulos y textos serif se fuerzan cifras alineadas (fechas, folios, importes).
+- Movimiento: una sola entrada orquestada en la portada (aparición del óvalo y de la fecha). Sin revelados al desplazar en cada sección. Se respeta `prefers-reduced-motion`.
+- CSP: no se usan atributos `style` en línea (la política de producción los bloquearía); barras de progreso y estados se resuelven con clases.

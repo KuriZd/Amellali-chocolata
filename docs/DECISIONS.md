@@ -55,3 +55,22 @@ Formato: contexto → decisión → consecuencias. Las suposiciones comerciales 
 ## D-011 · Puerto local de PostgreSQL
 - **Contexto:** en Windows, Hyper-V reserva rangos de puertos (5433 quedó bloqueado).
 - **Decisión:** el `.env` local publica PostgreSQL en `55432`; el valor es configurable con `POSTGRES_PORT`.
+
+## D-012 · Carrito en el navegador, cotizado en el servidor
+- **Decisión:** el carrito vive en `localStorage` (zustand `persist`) sin cuenta ni cookie. Cada cambio se cotiza con `POST /api/cart/quote`; el pedido se crea con `POST /api/orders`, que vuelve a recalcular todo. El nombre y precio guardados en el navegador son solo referencia visual.
+- **Consecuencias:** el carrito no se comparte entre dispositivos (aceptable para checkout sin cuenta).
+
+## D-013 · El pedido web nace como RECIBIDO sin comprometer capacidad
+- **Contexto:** MASTER_PROMPT pide validar capacidad al pedir; la reserva de materiales y capacidad pertenece a la confirmación (fase 7).
+- **Decisión:** el checkout valida anticipación, días cerrados/bloqueados y capacidad restante como **verificación blanda**; la capacidad y los materiales se comprometen de forma transaccional al confirmar el pedido en el panel.
+- **Consecuencias:** dos pedidos simultáneos pueden ver el mismo hueco; la confirmación (fase 7) es el punto que impide la sobreventa.
+
+## D-014 · Sin cajón lateral de carrito
+- **Decisión:** al agregar un producto se muestra una confirmación en línea con enlace a `/carrito`, en lugar de un cajón modal. Evita un diálogo modal adicional (gestión de foco y nueva dependencia) y mantiene la página de carrito como único lugar de edición.
+
+## D-015 · Sin testimonios en la portada
+- **Contexto:** no hay testimonios reales ni tabla para gestionarlos; MASTER_PROMPT prohíbe inventarlos.
+- **Decisión:** la sección se omite hasta contar con testimonios reales con consentimiento (se agregará con su modelo y administración).
+
+## D-016 · Pedidos y cotizaciones sin cobro en línea
+- **Decisión:** el checkout solo ofrece métodos activos sin pasarela (`is_online = false`). No se simula ningún cobro; el anticipo se registra desde el panel (fase 4). Las pasarelas quedan `NOT_CONFIGURED` hasta tener credenciales.
