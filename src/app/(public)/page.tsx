@@ -26,8 +26,9 @@ async function nextDeliveryDate(timeZone: string) {
 
 export default async function HomePage() {
   const info = await getBusinessInfo();
-  const [featured, seasonal, zones, payments, nextDate] = await Promise.all([listFeatured(6), listSeasonal(3), listDeliveryZones(), listOfflinePaymentMethods(), nextDeliveryDate(info.timezone)]);
+  const [featured, seasonal, zones, payments, nextDate] = await Promise.all([listFeatured(6), listSeasonal(9), listDeliveryZones(), listOfflinePaymentMethods(), nextDeliveryDate(info.timezone)]);
   const appUrl = getEnv().APP_URL;
+  const seasonalOnly = seasonal.filter((p) => !featured.some((f) => f.id === p.id)).slice(0, 3);
   return (
     <>
       <JsonLd
@@ -77,13 +78,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {seasonal.length > 0 ? (
+      {seasonalOnly.length > 0 ? (
         <section aria-labelledby="temporada" className="mx-auto max-w-[1280px] px-5 py-24 md:px-10">
           <h2 id="temporada" className="text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.05] font-normal">
             De temporada
           </h2>
           <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-            {seasonal.map((p) => (
+            {seasonalOnly.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>

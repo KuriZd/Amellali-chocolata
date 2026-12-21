@@ -133,3 +133,16 @@ export async function listRelated(productId: string, categorySlug: string, limit
 export async function listPublicSlugs(): Promise<{ slug: string; updatedAt: Date }[]> {
   return db.product.findMany({ where: PUBLIC_WHERE, select: { slug: true, updatedAt: true } });
 }
+
+export interface GalleryImage {
+  url: string;
+  alt: string;
+  productName: string;
+  productSlug: string;
+}
+
+/** Fotografías reales cargadas en productos publicados (no hay imágenes de relleno). */
+export async function listGalleryImages(limit = 36): Promise<GalleryImage[]> {
+  const rows = await db.productImage.findMany({ where: { product: PUBLIC_WHERE }, include: { product: { select: { name: true, slug: true } } }, orderBy: [{ product: { name: "asc" } }, { sortOrder: "asc" }], take: limit });
+  return rows.map((r) => ({ url: r.url, alt: r.alt || r.product.name, productName: r.product.name, productSlug: r.product.slug }));
+}

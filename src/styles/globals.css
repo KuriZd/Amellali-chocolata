@@ -12,6 +12,11 @@
   h1, h2, h3, h4 {
     @apply font-serif font-medium tracking-tight;
   }
+  /* Cormorant usa cifras de estilo antiguo: fechas, folios e importes van con cifras alineadas. */
+  h1, h2, h3, h4, .font-serif, .font-serif * {
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: lining-nums;
+  }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-gold-deep;
   }
@@ -35,21 +40,15 @@
   }
 }
 
-/* Motivo de la marca: el óvalo de la etiqueta se traza una sola vez al cargar la portada. */
-@keyframes cartouche-draw {
+/* Motivo de la marca: el óvalo de la etiqueta aparece una sola vez al cargar la portada. */
+@keyframes cartouche-in {
   from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
-.cartouche-draw {
-  stroke-dasharray: 1;
-  animation: cartouche-draw 1.6s var(--ease-editorial) both;
-}
-.cartouche-draw-late {
-  animation-delay: 0.35s;
+.cartouche-in {
+  animation: cartouche-in 1.4s var(--ease-editorial) both;
 }
 @keyframes rise-in {
   from {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { groupBusinessHours } from "@/features/site/hours";
 import type { PublicBusinessInfo } from "@/server/services/settings-service";
-import { PRIMARY_NAV } from "./site-header";
+import { PRIMARY_NAV } from "@/config/site";
 
 const SOCIAL_LABELS: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", pinterest: "Pinterest" };
 

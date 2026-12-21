@@ -29,7 +29,7 @@ export function Hero({ nextDate, leadTimeHours }: HeroProps) {
             <>
               <p className="font-serif text-xl italic">Próxima entrega disponible</p>
               <p className="mt-5 font-serif text-lg capitalize">{nextDate.weekday}</p>
-              <p className="font-serif text-[clamp(5rem,12vw,7.5rem)] leading-[0.9] tabular-nums">{nextDate.day}</p>
+              <p className="mt-1 mb-2 font-serif text-[clamp(5rem,12vw,7.5rem)] leading-none tabular-nums">{nextDate.day}</p>
               <p className="font-serif text-2xl">de {nextDate.month}</p>
               <p className="mt-6 text-xs leading-relaxed text-chocolate-soft">Encargos con {leadTimeHours} horas de anticipación</p>
             </>

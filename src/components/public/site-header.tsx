@@ -4,16 +4,10 @@ import { Menu, Search, ShoppingBag, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useState } from "react";
+import { PRIMARY_NAV } from "@/config/site";
 import { cartCount, useCart } from "@/features/cart/store";
 import { cn } from "@/lib/cn";
 import { useHydrated } from "@/lib/client/use-hydrated";
-
-export const PRIMARY_NAV = [
-  { href: "/catalogo", label: "Catálogo" },
-  { href: "/personaliza", label: "Diseña tu pastel" },
-  { href: "/nosotros", label: "Nosotros" },
-  { href: "/contacto", label: "Contacto" },
-] as const;
 
 function CartLink({ className }: { className?: string }) {
   const hydrated = useHydrated();
