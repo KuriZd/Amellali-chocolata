@@ -46,3 +46,12 @@ Formato: contexto → decisión → consecuencias. Las suposiciones comerciales 
 - **Contexto:** la CSP estricta (`'nonce-…' 'strict-dynamic'`) generada en `src/proxy.ts` solo se aplica a los scripts de Next en páginas renderizadas por petición; una página estática quedaría bloqueada en producción.
 - **Decisión:** el layout raíz llama a `connection()`, por lo que todas las rutas se renderizan dinámicamente.
 - **Consecuencias:** se pierde el prerenderizado estático del portal. En la fase 2/10 se evaluará SRI (`experimental.sri`) o caché de datos para recuperar rendimiento en el catálogo sin relajar la CSP.
+
+## D-010 · Override de `effect` por vulnerabilidad en el CLI de Prisma
+- **Contexto:** `@prisma/config@7.10.1` fija `effect@3.20.0` (ReDoS, severidad alta). `npm audit fix` propone degradar Prisma a 6.12.
+- **Decisión:** `overrides.effect = 3.22.6` (misma versión mayor, corregida). Verificado: `prisma validate`, `migrate status`, `generate` y el seed funcionan.
+- **Consecuencias:** retirar el override cuando Prisma publique una versión que dependa de `effect` corregido.
+
+## D-011 · Puerto local de PostgreSQL
+- **Contexto:** en Windows, Hyper-V reserva rangos de puertos (5433 quedó bloqueado).
+- **Decisión:** el `.env` local publica PostgreSQL en `55432`; el valor es configurable con `POSTGRES_PORT`.
