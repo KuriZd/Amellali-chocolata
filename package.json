@@ -24,6 +24,8 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "3.1194.0",
+    "@hookform/resolvers": "7.0.24",
     "@node-rs/argon2": "2.2.2",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
@@ -36,9 +38,11 @@
     "pg": "8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
     "server-only": "0.0.1",
     "tailwind-merge": "3.7.3",
-    "zod": "4.6.7"
+    "zod": "4.6.7",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",

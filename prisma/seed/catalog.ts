@@ -67,6 +67,7 @@ export async function seedCatalog(db: PrismaClient, ref: ReferenceIds, today: Da
         productionUnits: p.productionUnits,
         storageInstructions: p.storage,
         highlightedIngredients: p.highlighted,
+        flavorTags: [...p.flavors],
         isFeatured: p.featured ?? false,
         isSeasonal: p.seasonal ?? false,
         isCustomizable: p.customizable ?? false,
