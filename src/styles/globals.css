@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-chocolate antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-medium tracking-tight;
+  }
+  /* Cormorant usa cifras de estilo antiguo: fechas, folios e importes van con cifras alineadas. */
+  h1, h2, h3, h4, .font-serif, .font-serif * {
+    --tw-numeric-figure: lining-nums;
+    font-variant-numeric: lining-nums;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-deep;
+  }
+  ::selection {
+    @apply bg-pink text-chocolate;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Motivo de la marca: el óvalo de la etiqueta aparece una sola vez al cargar la portada. */
+@keyframes cartouche-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.cartouche-in {
+  animation: cartouche-in 1.4s var(--ease-editorial) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise-in {
+  animation: rise-in 0.9s var(--ease-editorial) 0.5s both;
+}
